@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DB-Wiki · El Universo de las Bases de Datos</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- NAV -->
+<header class="navbar">
+  <div class="nav-brand">DB-Wiki</div>
+  <nav class="nav-links">
+    <a href="#inicio">Inicio</a>
+    <a href="#fundamentos">Fundamentos</a>
+    <a href="#relacional">Modelo Relacional</a>
+    <a href="#relaciones">Relaciones</a>
+    <a href="#sql">SQL</a>
+    <a href="#quiz">Autoevaluación</a>
+  </nav>
+</header>
+
+<!-- ════════ INICIO ════════ -->
+<section id="inicio" class="section hero">
+  <div class="container">
+    <p class="eyebrow">Material Académico — Módulo 2.3</p>
+    <h1>El Universo de las Bases de Datos</h1>
+    <p class="lead">
+      Instagram, Netflix y Spotify no podrían existir sin una base de datos.
+      Esta wiki explica, desde cero, qué son las bases de datos relacionales,
+      cómo se estructuran y cómo se conectan con PHP para crear aplicaciones web dinámicas.
+    </p>
+    <a href="#fundamentos" class="btn">Empezar a aprender</a>
+  </div>
+</section>
+
+<!-- ════════ FUNDAMENTOS ════════ -->
+<section id="fundamentos" class="section section-alt">
+  <div class="container">
+    <h2>01 · ¿Qué es una Base de Datos?</h2>
+
+    <p>
+      Una base de datos es una <strong>colección organizada de datos estructurados</strong>,
+      almacenados electrónicamente y diseñados para gestionar grandes volúmenes de información,
+      permitiendo su acceso, modificación y análisis de forma simultánea por múltiples usuarios o aplicaciones.
+    </p>
+
+    <div class="box box-gold">
+      <h3>Persistencia de Datos: el concepto clave</h3>
+      <p>
+        Las variables en PHP o JavaScript <strong>mueren</strong> cuando termina la ejecución del script
+        o se recarga la página. Una base de datos garantiza que la información permanezca disponible
+        <strong>indefinidamente</strong>, hasta que se decida eliminarla explícitamente.
+      </p>
+    </div>
+
+    <h3>Archivos de texto plano vs. Bases de datos relacionales</h3>
+    <p>En los inicios, los datos se guardaban en archivos planos (.txt, .csv). A medida que los sistemas crecen, este enfoque colapsa:</p>
+
+    <div class="two-col">
+      <div class="card card-red">
+        <h4>Archivos Planos — Problemático</h4>
+        <ul>
+          <li><strong>Redundancia e inconsistencia:</strong> los mismos datos se repiten en varios archivos.</li>
+          <li><strong>Consultas complejas imposibles:</strong> responder preguntas elaboradas requiere programar todo desde cero.</li>
+          <li><strong>Concurrencia destructiva:</strong> dos usuarios editando el mismo archivo pueden destruir los cambios del otro.</li>
+          <li><strong>Seguridad inexistente:</strong> no se puede restringir el acceso a partes específicas del archivo.</li>
+        </ul>
+      </div>
+      <div class="card card-cyan">
+        <h4>Bases de Datos (SGBD) — Solución</h4>
+        <ul>
+          <li><strong>Sin redundancia:</strong> el modelo relacional organiza datos en tablas conectadas.</li>
+          <li><strong>Consultas potentes con SQL:</strong> una sola línea responde lo que en archivos tomaría cientos.</li>
+          <li><strong>Concurrencia controlada:</strong> mecanismos de bloqueo y transacciones evitan conflictos.</li>
+          <li><strong>Seguridad granular:</strong> permisos específicos por usuario, tabla o columna.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="box">
+      <h3>¿Qué es MySQL?</h3>
+      <p>
+        MySQL es uno de los Sistemas de Gestión de Bases de Datos (SGBD) relacionales más populares del mundo.
+        Es la pieza fundamental del stack <strong>LAMP / WAMP / XAMPP</strong> (Linux/Windows, Apache, MySQL, PHP),
+        el entorno que se usa para construir aplicaciones web dinámicas.
+      </p>
+      <p>
+        El modelo en el que se basa fue propuesto por <strong>Edgar F. Codd en 1970</strong>: el Modelo Relacional,
+        que organiza la información en tablas independientes conectadas mediante relaciones lógicas.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ MODELO RELACIONAL ════════ -->
+<section id="relacional" class="section">
+  <div class="container">
+    <h2>02 · El Modelo Relacional</h2>
+    <p>El modelo relacional organiza la información en tablas. Cada tabla representa un objeto o concepto del mundo real.</p>
+
+    <h3>Tabla: Estudiantes</h3>
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th class="pk">PK · id_estudiante</th>
+          <th>nombre</th>
+          <th>correo</th>
+          <th>fecha_nacimiento</th>
+          <th class="fk">FK · id_carrera</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="pk">001</td>
+          <td>María García</td>
+          <td>mgarcia@uni.edu</td>
+          <td>2003-04-15</td>
+          <td class="fk">INF</td>
+        </tr>
+        <tr>
+          <td class="pk">002</td>
+          <td>Carlos López</td>
+          <td>clopez@uni.edu</td>
+          <td>2002-11-30</td>
+          <td class="fk">SIS</td>
+        </tr>
+        <tr>
+          <td class="pk">003</td>
+          <td>Ana Martínez</td>
+          <td>amartinez@uni.edu</td>
+          <td>2004-01-22</td>
+          <td class="fk">INF</td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="caption">PK = Clave Primaria · FK = Clave Foránea · cada fila es un registro, cada columna es un campo.</p>
+
+    <div class="grid-5">
+      <div class="card">
+        <h4>Tabla (Entidad)</h4>
+        <p>Representa un objeto del mundo real: Estudiantes, Cursos, Profesores, Facturas.</p>
+      </div>
+      <div class="card">
+        <h4>Columna (Campo)</h4>
+        <p>Define una propiedad de la entidad: nombre, correo, fecha. Cada una tiene un tipo de dato.</p>
+      </div>
+      <div class="card">
+        <h4>Fila (Registro)</h4>
+        <p>Una ocurrencia real de la entidad. 500 estudiantes inscritos = 500 filas.</p>
+      </div>
+      <div class="card card-gold">
+        <h4>Clave Primaria (PK)</h4>
+        <p>Identifica de forma única e irrepetible cada registro. Nunca nula ni duplicada.</p>
+      </div>
+      <div class="card card-red">
+        <h4>Clave Foránea (FK)</h4>
+        <p>Coincide con la PK de otra tabla. Vincula tablas y garantiza la integridad referencial.</p>
+      </div>
+    </div>
+
+    <h3>¿Cómo funciona la Clave Foránea?</h3>
+    <div class="fk-pair">
+      <div>
+        <p class="caption">Tabla: Carreras</p>
+        <table class="data-table small">
+          <thead><tr><th class="pk">PK id_carrera</th><th>nombre</th></tr></thead>
+          <tbody>
+            <tr><td class="pk">INF</td><td>Informática</td></tr>
+            <tr><td class="pk">SIS</td><td>Sistemas</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="fk-arrow">FK →</div>
+      <div>
+        <p class="caption">Tabla: Estudiantes</p>
+        <table class="data-table small">
+          <thead><tr><th class="pk">PK id_est</th><th>nombre</th><th class="fk">FK id_carrera</th></tr></thead>
+          <tbody>
+            <tr><td class="pk">001</td><td>María</td><td class="fk">INF</td></tr>
+            <tr><td class="pk">002</td><td>Carlos</td><td class="fk">SIS</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <p class="caption">La FK <code>id_carrera</code> en Estudiantes apunta a la PK <code>id_carrera</code> en Carreras: ningún estudiante puede tener una carrera que no exista.</p>
+
+    <h3>El ciclo de diseño de una base de datos</h3>
+    <ol class="steps">
+      <li><strong>Análisis de Requisitos:</strong> ¿qué datos necesita almacenar la aplicación?</li>
+      <li><strong>Modelo Entidad-Relación:</strong> diagrama conceptual con entidades, atributos y relaciones.</li>
+      <li><strong>Modelo Relacional:</strong> transformar el diagrama en tablas reales con PK y FK.</li>
+      <li><strong>Normalización:</strong> aplicar reglas (Formas Normales) para evitar redundancias.</li>
+    </ol>
+  </div>
+</section>
+
+<!-- ════════ RELACIONES ════════ -->
+<section id="relaciones" class="section section-alt">
+  <div class="container">
+    <h2>03 · Diseño y Relaciones</h2>
+    <p>Tres tipos de vínculos lógicos estructuran cualquier sistema de datos.</p>
+
+    <div class="grid-3">
+      <div class="card card-red">
+        <span class="rel-tag">1 : 1</span>
+        <h4>Uno a Uno</h4>
+        <p>Un registro de la Tabla A se relaciona exclusivamente con un único registro de la Tabla B, y viceversa.</p>
+        <p class="caption">Ejemplo: un Estudiante tiene una única Credencial Escolar.</p>
+      </div>
+      <div class="card card-cyan">
+        <span class="rel-tag">1 : M</span>
+        <h4>Uno a Muchos</h4>
+        <p>Un registro de la Tabla A puede relacionarse con muchos registros de B, pero cada uno de B pertenece a solo un A.</p>
+        <p class="caption">Ejemplo: un Profesor imparte muchas Materias.</p>
+      </div>
+      <div class="card card-gold">
+        <span class="rel-tag">M : N</span>
+        <h4>Muchos a Muchos</h4>
+        <p>Un registro de A puede relacionarse con muchos de B, y viceversa. Requiere una tabla intermedia.</p>
+        <p class="caption">Ejemplo: un Estudiante se inscribe en muchos Cursos.</p>
+      </div>
+    </div>
+
+    <h3>Desglose de una relación M:N</h3>
+    <div class="mn-grid">
+      <table class="data-table small">
+        <caption>Estudiantes</caption>
+        <thead><tr><th class="pk">PK id_est</th><th>nombre</th></tr></thead>
+        <tbody>
+          <tr><td class="pk">E01</td><td>María</td></tr>
+          <tr><td class="pk">E02</td><td>Carlos</td></tr>
+        </tbody>
+      </table>
+      <table class="data-table small">
+        <caption>Inscripciones (tabla intermedia)</caption>
+        <thead><tr><th class="fk">FK id_est</th><th class="fk">FK id_curso</th><th>nota</th></tr></thead>
+        <tbody>
+          <tr><td class="fk">E01</td><td class="fk">C01</td><td>88</td></tr>
+          <tr><td class="fk">E01</td><td class="fk">C02</td><td>92</td></tr>
+          <tr><td class="fk">E02</td><td class="fk">C01</td><td>75</td></tr>
+        </tbody>
+      </table>
+      <table class="data-table small">
+        <caption>Cursos</caption>
+        <thead><tr><th class="pk">PK id_curso</th><th>nombre</th></tr></thead>
+        <tbody>
+          <tr><td class="pk">C01</td><td>Bases de Datos</td></tr>
+          <tr><td class="pk">C02</td><td>Programación Web</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ SQL ════════ -->
+<section id="sql" class="section">
+  <div class="container">
+    <h2>04 · El Lenguaje SQL</h2>
+    <p>SQL no es un lenguaje de programación de propósito general como PHP. Es un lenguaje específico de dominio dividido en dos grandes grupos de comandos.</p>
+
+    <h3>DDL — Data Definition Language</h3>
+    <p>Define o modifica la <strong>estructura</strong> de la base de datos. No manipula registros.</p>
+    <div class="grid-3">
+      <div class="card">
+        <h4 class="cmd cmd-green">CREATE TABLE</h4>
+        <p>Crea una nueva tabla definiendo sus columnas y restricciones.</p>
+        <pre><code>CREATE TABLE Estudiantes (
+  id_est INT PRIMARY KEY,
+  nombre VARCHAR(100),
+  id_carrera CHAR(3),
+  FOREIGN KEY (id_carrera)
+    REFERENCES Carreras(id_carrera)
+);</code></pre>
+      </div>
+      <div class="card">
+        <h4 class="cmd cmd-cyan">ALTER TABLE</h4>
+        <p>Modifica la estructura de una tabla existente.</p>
+        <pre><code>ALTER TABLE Estudiantes
+  ADD COLUMN telefono VARCHAR(20);</code></pre>
+      </div>
+      <div class="card">
+        <h4 class="cmd cmd-red">DROP TABLE</h4>
+        <p>Elimina permanentemente una tabla y sus datos. Irreversible.</p>
+        <pre><code>DROP TABLE IF EXISTS Estudiantes;</code></pre>
+      </div>
+    </div>
+
+    <h3>DML — Data Manipulation Language</h3>
+    <p>Trabaja directamente con los <strong>registros</strong> de las tablas. Es lo que PHP ejecuta constantemente.</p>
+    <div class="grid-4">
+      <div class="card">
+        <h4 class="cmd cmd-green">INSERT INTO</h4>
+        <p>Agrega nuevos registros.</p>
+        <pre><code>INSERT INTO Estudiantes
+  (nombre, id_carrera)
+VALUES ('María', 'INF');</code></pre>
+      </div>
+      <div class="card">
+        <h4 class="cmd cmd-cyan">SELECT</h4>
+        <p>Recupera y consulta datos.</p>
+        <pre><code>SELECT nombre FROM Estudiantes
+WHERE id_carrera = 'INF'
+ORDER BY nombre ASC;</code></pre>
+      </div>
+      <div class="card">
+        <h4 class="cmd cmd-gold">UPDATE</h4>
+        <p>Modifica registros existentes.</p>
+        <pre><code>UPDATE Estudiantes
+SET correo = 'nuevo@uni.edu'
+WHERE id_est = 1;</code></pre>
+      </div>
+      <div class="card">
+        <h4 class="cmd cmd-red">DELETE</h4>
+        <p>Elimina registros específicos.</p>
+        <pre><code>DELETE FROM Estudiantes
+WHERE id_est = 1;</code></pre>
+      </div>
+    </div>
+
+    <div class="box box-red">
+      <h3>Advertencia crítica de seguridad</h3>
+      <p>Al ejecutar <code>UPDATE</code> o <code>DELETE</code>, es indispensable usar la cláusula <code>WHERE</code>. Si se omite, el comando afecta de forma irreversible a <strong>todos los registros</strong> de la tabla.</p>
+    </div>
+
+    <h3>Tabla comparativa: DDL vs DML</h3>
+    <table class="data-table">
+      <thead>
+        <tr><th>Característica</th><th class="th-cyan">DDL</th><th class="th-gold">DML</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Nombre completo</td><td>Data Definition Language</td><td>Data Manipulation Language</td></tr>
+        <tr><td>¿Qué afecta?</td><td>La estructura (tablas, columnas)</td><td>Los registros (datos almacenados)</td></tr>
+        <tr><td>Comandos principales</td><td><code>CREATE</code>, <code>ALTER</code>, <code>DROP</code></td><td><code>SELECT</code>, <code>INSERT</code>, <code>UPDATE</code>, <code>DELETE</code></td></tr>
+        <tr><td>¿Puede revertirse?</td><td>Generalmente no</td><td>Sí, con transacciones</td></tr>
+        <tr><td>PHP lo ejecuta</td><td>Raramente (migraciones)</td><td>Constantemente</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Flujo PHP + MySQL</h3>
+    <ol class="steps">
+      <li><strong>Navegador:</strong> el usuario llena un formulario HTML.</li>
+      <li><strong>PHP:</strong> recibe los datos por <code>$_POST</code> o <code>$_GET</code> y construye una consulta SQL segura.</li>
+      <li><strong>MySQL:</strong> ejecuta la consulta y devuelve resultados.</li>
+      <li><strong>PHP:</strong> procesa los resultados y genera HTML dinámico.</li>
+      <li><strong>Navegador:</strong> muestra la página actualizada al usuario.</li>
+    </ol>
+  </div>
+</section>
+
+<!-- ════════ QUIZ ════════ -->
+<section id="quiz" class="section section-alt">
+  <div class="container">
+    <h2>05 · Autoevaluación</h2>
+    <p>Responde las siguientes preguntas y recibe retroalimentación inmediata.</p>
+
+    <form id="quizForm" class="quiz-form">
+
+      <div class="question">
+        <p class="q-text">1. ¿Cuál es la principal ventaja de una base de datos relacional sobre un archivo de texto plano?</p>
+        <label><input type="radio" name="q1" value="a"> Ocupa menos espacio en disco</label>
+        <label><input type="radio" name="q1" value="b"> Permite consultas complejas, control de concurrencia y seguridad granular</label>
+        <label><input type="radio" name="q1" value="c"> Es más fácil de leer con un editor de texto</label>
+        <label><input type="radio" name="q1" value="d"> No requiere software especializado</label>
+      </div>
+
+      <div class="question">
+        <p class="q-text">2. ¿Qué es una Clave Primaria (PK)?</p>
+        <label><input type="radio" name="q2" value="a"> El primer campo de cualquier tabla</label>
+        <label><input type="radio" name="q2" value="b"> Un campo que identifica de forma única e irrepetible cada registro</label>
+        <label><input type="radio" name="q2" value="c"> Un campo que puede repetirse para agrupar registros</label>
+        <label><input type="radio" name="q2" value="d"> La contraseña para acceder a la base de datos</label>
+      </div>
+
+      <div class="question">
+        <p class="q-text">3. Un estudiante puede inscribirse en muchos cursos, y un curso puede tener muchos estudiantes. ¿Qué relación es esta?</p>
+        <label><input type="radio" name="q3" value="a"> Uno a Uno (1:1)</label>
+        <label><input type="radio" name="q3" value="b"> Uno a Muchos (1:M)</label>
+        <label><input type="radio" name="q3" value="c"> Muchos a Muchos (M:N)</label>
+        <label><input type="radio" name="q3" value="d"> No es una relación válida</label>
+      </div>
+
+      <div class="question">
+        <p class="q-text">4. ¿Qué subconjunto de SQL incluye los comandos CREATE, ALTER y DROP?</p>
+        <label><input type="radio" name="q4" value="a"> DML</label>
+        <label><input type="radio" name="q4" value="b"> DCL</label>
+        <label><input type="radio" name="q4" value="c"> DDL</label>
+        <label><input type="radio" name="q4" value="d"> TCL</label>
+      </div>
+
+      <div class="question">
+        <p class="q-text">5. ¿Qué ocurre si ejecutas DELETE FROM Estudiantes; sin una cláusula WHERE?</p>
+        <label><input type="radio" name="q5" value="a"> Solo elimina el primer registro</label>
+        <label><input type="radio" name="q5" value="b"> Elimina la estructura de la tabla pero no los datos</label>
+        <label><input type="radio" name="q5" value="c"> Elimina todos los registros de forma irreversible</label>
+        <label><input type="radio" name="q5" value="d"> Genera un error porque WHERE es obligatorio</label>
+      </div>
+
+      <div class="question">
+        <p class="q-text">6. ¿Cuál es el propósito de una Clave Foránea (FK)?</p>
+        <label><input type="radio" name="q6" value="a"> Encriptar los datos sensibles de la tabla</label>
+        <label><input type="radio" name="q6" value="b"> Identificar de forma única cada registro de su propia tabla</label>
+        <label><input type="radio" name="q6" value="c"> Establecer el vínculo entre dos tablas y garantizar la integridad referencial</label>
+        <label><input type="radio" name="q6" value="d"> Acelerar las consultas de búsqueda</label>
+      </div>
+
+      <label class="name-label" for="studentName">Tu nombre</label>
+      <input type="text" id="studentName" placeholder="Ingresa tu nombre..." class="name-input">
+
+      <button type="button" id="submitQuiz" class="btn">Evaluar mis respuestas</button>
+    </form>
+
+    <div id="quizResult" class="quiz-result hidden">
+      <h3 id="resultGreeting"></h3>
+      <p id="resultScore"></p>
+      <div id="resultBreakdown"></div>
+      <button type="button" id="retryQuiz" class="btn btn-outline">Volver a intentar</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <p>DB-Wiki · Material académico — Módulo 2.3: Fundamentos de Bases de Datos Relacionales y MySQL</p>
+  <p class="footer-sub">Desarrollo de Software · Basado en la guía PHP+SQL de Jorge Gil García y el material académico del módulo.</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
